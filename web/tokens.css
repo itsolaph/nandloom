@@ -11,8 +11,8 @@
   --color-ink: oklch(16% 0.014 262);
   --color-ink-2: oklch(29% 0.014 262);
   --color-ink-plate: oklch(21% 0.014 262);
-  --color-muted: oklch(45% 0.016 260);
-  --color-muted-on-ink: oklch(72% 0.012 252);
+  --color-muted: oklch(42% 0.016 260);
+  --color-muted-on-ink: oklch(78% 0.012 252);
   --color-rule: oklch(80% 0.011 250);
   --color-ink-rule: oklch(34% 0.014 262);
   --color-accent: oklch(51% 0.22 264);

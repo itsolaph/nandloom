@@ -50,9 +50,10 @@
           <div class="plate-svg-stage" id="hero-svg-stage">
             <p>Enable JavaScript to toggle live logic inputs, or open the zero-JS gnoweb realm directly on Onyx.</p>
           </div>
+          <div class="pan-hint" aria-hidden="true">Scroll schematic horizontally to inspect all stages -></div>
           <div class="switch-strip">
             <div class="pin-buttons" id="hero-pin-buttons" aria-label="Toggle 4-bit adder inputs"></div>
-            <div class="pin-readout" id="hero-readout">15 + 0 + 1 = 16 (00001)</div>
+            <div class="pin-readout" id="hero-readout">15 + 0 + 1 = 16 (sum=0000, cout=1)</div>
           </div>
         </div>
       </div>
@@ -185,8 +186,8 @@
                   <thead>
                     <tr>
                       <th>Vector</th>
-                      <th>Input</th>
-                      <th>Expected</th>
+                      <th id="vec-th-in">Input</th>
+                      <th id="vec-th-exp">Expected</th>
                       <th>Actual</th>
                       <th>Check</th>
                     </tr>

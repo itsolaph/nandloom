@@ -807,11 +807,13 @@ function renderHeroBench() {
   const cinVal = vals[8] ? 1 : 0;
   const total = aVal + bVal + cinVal;
 
+  const sumMsb = `${tr.outputVals[3] ? "1" : "0"}${tr.outputVals[2] ? "1" : "0"}${tr.outputVals[1] ? "1" : "0"}${tr.outputVals[0] ? "1" : "0"}`;
+  const coutBit = tr.outputVals[4] ? "1" : "0";
   document.getElementById("hero-chip-name").textContent = `${entry.slug} live 4-bit carry ripple`;
   document.getElementById("hero-nands").textContent = `${entry.nands}`;
   document.getElementById("hero-depth").textContent = `${entry.depth}`;
   document.getElementById("hero-svg-stage").innerHTML = renderSchematicSVG(entry.slug, entry.compiled, tr);
-  document.getElementById("hero-readout").textContent = `${aVal} + ${bVal} + ${cinVal} = ${total} (${tr.outputBits})`;
+  document.getElementById("hero-readout").textContent = `${aVal} + ${bVal} + ${cinVal} = ${total} (sum=${sumMsb}, cout=${coutBit})`;
 
   const btnContainer = document.getElementById("hero-pin-buttons");
   btnContainer.innerHTML = "";
@@ -842,12 +844,13 @@ function renderChallengeBoard() {
     const rec = challengeRecords.get(ch.id);
     const tr = document.createElement("tr");
     const beatsPar = rec && rec.nands <= ch.parNands;
+    const gap = rec ? rec.nands - ch.parNands : 0;
     tr.innerHTML = `
       <td><span class="tier-swatch tier-${ch.tier}" aria-hidden="true"></span>${ch.difficulty}</td>
-      <td><strong>${xmlEsc(ch.title)}</strong><br><small>${ch.inputs.length} in, ${ch.outputs.length} out, ${ch.vectors.length} vectors</small></td>
+      <td><strong>${xmlEsc(ch.title)}</strong><br><small class="board-meta">${ch.inputs.length} in, ${ch.outputs.length} out, ${ch.vectors.length} vectors</small></td>
       <td><span class="board-figure">${rec ? rec.nands : "-"}</span><span class="board-unit">NAND</span></td>
       <td><span class="board-figure">${rec ? rec.depth : "-"}</span><span class="board-unit">depth</span></td>
-      <td>${beatsPar ? `<span class="par-badge">At par (${ch.parNands})</span>` : `Par ${ch.parNands} NAND`}</td>
+      <td>${beatsPar ? `<span class="par-badge">At par (${ch.parNands})</span>` : `<span class="par-badge par-badge--open">Par ${ch.parNands} (+${gap})</span>`}</td>
       <td><button type="button" class="btn btn--compact btn--on-ink" data-load-ch="${ch.id}">Load bench</button></td>
     `;
     tbody.appendChild(tr);
@@ -934,6 +937,10 @@ function runLabEvaluation() {
       outReadout.textContent = `OUT: ${outPairs}`;
     }
     if (vecBody) {
+      const thIn = document.getElementById("vec-th-in");
+      const thExp = document.getElementById("vec-th-exp");
+      if (thIn) thIn.textContent = `In (${ch.inputs.length <= 4 ? ch.inputs.join(",") : ch.inputs.length + "b"})`;
+      if (thExp) thExp.textContent = `Expected (${ch.outputs.length <= 3 ? ch.outputs.join(",") : ch.outputs.length + "b"})`;
       vecBody.innerHTML = "";
       const sampleN = Math.min(8, ch.vectors.length);
       for (let i = 0; i < sampleN; i++) {
