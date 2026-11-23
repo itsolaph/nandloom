@@ -1,0 +1,14 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build & local caches
+/web/node_modules/
+/web/dist/
+/dist/
+*.log
+.env
+.env.*
