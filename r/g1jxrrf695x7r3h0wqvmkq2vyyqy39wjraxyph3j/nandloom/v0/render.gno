@@ -269,9 +269,9 @@ func renderChip(res *mux.ResponseWriter, req *mux.Request) {
 	b.WriteString("## Verified Netlist Source\n\n")
 	b.WriteString("```text\n" + entry.Netlist + "\n```\n\n")
 
-	b.WriteString("<gno-details>\n<summary>Export as Standalone Pure-Gno Code</summary>\n\n")
+	b.WriteString("## Export as Standalone Pure-Gno Code\n\n")
+	b.WriteString("Copy directly into any Gno realm or package with zero external dependencies:\n\n")
 	b.WriteString("```go\n" + nl.ExportGno(entry.Slug, entry.Compiled) + "```\n")
-	b.WriteString("</gno-details>\n")
 
 	res.Write(b.String())
 }
@@ -412,8 +412,8 @@ func renderSandbox(res *mux.ResponseWriter, req *mux.Request) {
 		}
 		b.WriteString(ufmt.Sprintf(`<gno-select name="challenge" value="%s"%s />`+"\n", cid, sel))
 	}
-	b.WriteString(ufmt.Sprintf(`<gno-input name="bits" placeholder="Input bitstring (e.g. %s)" value="%s" />`+"\n", defaultDemoBits(ch.Spec), sanitize.HTMLEscape(bits)))
-	b.WriteString(ufmt.Sprintf(`<gno-textarea name="netlist" placeholder="Enter NAND netlist..." value="%s" rows="8" />`+"\n", sanitize.HTMLEscape(netlist)))
+	b.WriteString(ufmt.Sprintf(`<gno-input name="bits" description="Input bitstring for live SVG probe" placeholder="e.g. %s" value="%s" />`+"\n", defaultDemoBits(ch.Spec), escapeAttrVal(bits)))
+	b.WriteString(ufmt.Sprintf(`<gno-textarea name="netlist" description="NAND + chip:<slug> netlist" placeholder="Enter NAND netlist..." value="%s" rows="8" />`+"\n", escapeTextareaVal(netlist)))
 	b.WriteString("</gno-form>\n\n")
 
 	b.WriteString("### Quick DSL Reference\n\n")
@@ -518,10 +518,10 @@ func renderSubmitForm(defaultChallenge, starterNetlist string) string {
 		}
 		b.WriteString(ufmt.Sprintf(`<gno-select name="challengeID" value="%s"%s />`+"\n", cid, sel))
 	}
-	b.WriteString(`<gno-input name="slug" placeholder="Unique chip slug (e.g. half_adder_v1)" required="true" />` + "\n")
-	b.WriteString(`<gno-input name="title" placeholder="Short descriptive title (e.g. 5-NAND Shared Half Adder)" required="true" />` + "\n")
-	b.WriteString(`<gno-input name="notes" placeholder="Optional architecture notes" />` + "\n")
-	b.WriteString(ufmt.Sprintf(`<gno-textarea name="netlist" placeholder="Paste netlist..." value="%s" rows="8" required="true" />`+"\n", sanitize.HTMLEscape(starterNetlist)))
+	b.WriteString(`<gno-input name="slug" description="Unique chip slug (lowercase letters, digits, _ or -)" placeholder="e.g. half_adder_v1" required="true" />` + "\n")
+	b.WriteString(`<gno-input name="title" description="Short descriptive title" placeholder="e.g. 5-NAND Shared Half Adder" required="true" />` + "\n")
+	b.WriteString(`<gno-input name="notes" description="Optional architecture notes" placeholder="How you optimized gates or depth" />` + "\n")
+	b.WriteString(ufmt.Sprintf(`<gno-textarea name="netlist" description="NAND + chip:<slug> netlist" placeholder="Paste netlist..." value="%s" rows="8" required="true" />`+"\n", escapeTextareaVal(starterNetlist)))
 	b.WriteString("</gno-form>\n")
 	return b.String()
 }
@@ -532,6 +532,21 @@ func renderNotFound(res *mux.ResponseWriter, req *mux.Request) {
 	b.WriteString(renderNav(""))
 	b.WriteString("Unknown path `" + sanitize.InlineText(req.RawPath) + "`.\n")
 	res.Write(b.String())
+}
+
+func escapeAttrVal(s string) string {
+	s = strings.ReplaceAll(s, "\r", "")
+	s = strings.ReplaceAll(s, "\n", " ")
+	return sanitize.HTMLEscape(s)
+}
+
+func escapeTextareaVal(s string) string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	s = sanitize.HTMLEscape(s)
+	s = strings.ReplaceAll(s, "\t", `\t`)
+	s = strings.ReplaceAll(s, "\n", `\n`)
+	return s
 }
 
 func chipLibraryBetter(a, b *ChipEntry) bool {
