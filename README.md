@@ -7,6 +7,7 @@ Composable on-chain digital logic simulator, circuit verifier, and schematic are
 Build combinational circuits out of universal `NAND` gates, import verified community chips on-chain by slug, beat active area (NAND count) and latency (gate depth) records, and inspect live schematics and oscilloscope waveforms directly inside `gnoweb` without installing a wallet or running JavaScript.
 
 - **Interactive Web Companion (Live):** [https://nandloom.pages.dev](https://nandloom.pages.dev)
+- **Demo Video (60fps Walkthrough):** [https://youtu.be/gBFnxSionHI](https://youtu.be/gBFnxSionHI)
 - **Onyx Testnet Realm (`onyx-1`):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
 - **Onyx Pure Package (`onyx-1`):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
 - **Deployment Manifest:** [`deployments/onyx-1.json`](deployments/onyx-1.json)
