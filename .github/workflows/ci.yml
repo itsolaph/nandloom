@@ -1,0 +1,41 @@
+name: Nandloom CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gno-test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Gno v1.8.0-rc.1 and sparse GNOROOT
+        run: |
+          mkdir -p "$HOME/.local/bin" /tmp/gno-root
+          curl -fsSL https://github.com/gnolang/gno/releases/download/v1.8.0-rc.1/gno_linux_amd64 -o "$HOME/.local/bin/gno"
+          chmod +x "$HOME/.local/bin/gno"
+          git clone --depth 1 --branch v1.8.0-rc.1 --filter=blob:none --sparse https://github.com/gnolang/gno.git /tmp/gno-root
+          git -C /tmp/gno-root sparse-checkout set gnovm/stdlibs gnovm/tests/stdlibs examples/gno.land/p/nt examples/gno.land/r/sys
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "GNOROOT=/tmp/gno-root" >> "$GITHUB_ENV"
+
+      - name: Run Gno unit and integration tests
+        run: |
+          gno test -root-dir "$GNOROOT" -v \
+            ./p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0
+
+      - name: Run Gno linter
+        run: |
+          gno lint -root-dir "$GNOROOT" \
+            ./p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0
+
+      - name: Syntax-check web companion engine
+        run: node --check web/engine.js
