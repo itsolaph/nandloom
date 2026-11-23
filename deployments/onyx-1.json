@@ -1,0 +1,39 @@
+{
+  "network": "onyx-1",
+  "rpc": "https://rpc.onyx.testnets.gno.land:443",
+  "gnoweb": "https://onyx.testnets.gno.land",
+  "gnoscope": "https://gnoscope.com",
+  "companion_web": "https://nandloom.pages.dev",
+  "deployer": "g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j",
+  "gno_version": "v1.8.0-rc.1",
+  "packages": [
+    {
+      "path": "gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0",
+      "kind": "pure_package",
+      "block_height": 1344341,
+      "tx_hash_base64": "mBW3bE+BHrzD1cPnv3SyKEV12VmagwXQkPE2aNnC6+M=",
+      "gas_used": 84532169,
+      "url": "https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0"
+    },
+    {
+      "path": "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0",
+      "kind": "realm",
+      "block_height": 1344342,
+      "tx_hash_base64": "qvo+ni7NPoPf0Jvez81VbYaj+JDQnq7oU6N6/bhimNM=",
+      "gas_used": 56360696,
+      "url": "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0"
+    }
+  ],
+  "seeded_chips": [
+    "not1_ref",
+    "and2_ref",
+    "or2_ref",
+    "xor2_ref",
+    "mux2_ref",
+    "half_adder_ref",
+    "full_adder_ref",
+    "adder4_ref"
+  ],
+  "onyx_submission_policy": "inert",
+  "notes": "Both packages landed on onyx-1 and are indexed on GnoScope. Onyx runs vm:p:code_submission_policy=inert, so gnoweb serves 404 until a chain approver runs MsgEnablePackage. All 9 gnoweb routes and EvalChip/SnapshotJSON queries were verified end-to-end against gnodev v1.8.0-rc.1."
+}
