@@ -72,7 +72,7 @@ sum = nand(w6, w7)
 cout = nand(w5, w1)
 ```
 
-Supported primitives: `nand(x, y)`, `buf(x)`, `const0()`, `const1()`, and `chip:<slug>(args...)` referencing any previously verified on-chain chip. Hard bounds (`MaxNetlistBytes=4096`, `MaxStatements=64`, `MaxFlatGates=128`, `MaxChipDepth=6`, `MaxTestVectors=64`) are enforced during parsing and flattening.
+Supported primitives: `nand(x, y)`, `buf(x)`, `const0()`, `const1()`, and `chip:<slug>(args...)` referencing any previously verified on-chain chip. Hard bounds (`MaxNetlistBytes=4096`, `MaxStatements=64`, `MaxFlatGates=128`, `MaxFlatOps=512`, `MaxChipInstances=64`, `MaxChipDepth=6`, `MaxTestVectors=64`) are enforced during parsing and flattening.
 
 ## Feature Map
 

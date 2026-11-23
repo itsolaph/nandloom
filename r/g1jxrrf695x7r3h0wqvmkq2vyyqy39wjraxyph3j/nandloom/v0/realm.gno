@@ -87,8 +87,8 @@ func mustInsertChip(author address, challengeID, slug, title, notes, netlist str
 	if chips.Has(slug) {
 		panic("chip slug already exists (verified chips are immutable): " + slug)
 	}
-	title = strings.TrimSpace(title)
-	notes = strings.TrimSpace(notes)
+	title = sanitizeIngressText(title)
+	notes = sanitizeIngressText(notes)
 	if title == "" {
 		panic("chip title cannot be empty")
 	}
@@ -97,6 +97,13 @@ func mustInsertChip(author address, challengeID, slug, title, notes, netlist str
 	}
 	if len(notes) > MaxNotesLen {
 		panic(ufmt.Sprintf("chip notes exceed %d chars", MaxNotesLen))
+	}
+	if len(ch.SubmissionSlugs) >= MaxSubmissionsPerChallenge {
+		panic(ufmt.Sprintf("challenge %s reached max %d submissions", challengeID, MaxSubmissionsPerChallenge))
+	}
+	bpCheck := getOrCreateBuilder(author)
+	if bpCheck.ChipsSubmitted >= MaxSubmissionsPerBuilder {
+		panic(ufmt.Sprintf("builder reached max %d verified submissions", MaxSubmissionsPerBuilder))
 	}
 
 	ast, err := nl.Parse(netlist)
@@ -299,7 +306,12 @@ func SnapshotJSON() string {
 
 	b.WriteString(`],"chips":[`)
 	firstChip := true
+	chipCount := 0
 	chips.Iterate("", "", func(_ string, v any) bool {
+		if chipCount >= MaxSnapshotChips {
+			return true
+		}
+		chipCount++
 		e := v.(*ChipEntry)
 		if !firstChip {
 			b.WriteByte(',')
@@ -322,7 +334,11 @@ func SnapshotJSON() string {
 
 	b.WriteString(`],"builders":[`)
 	sortedB := sortedBuilders()
-	for i := 0; i < len(sortedB); i++ {
+	limitB := len(sortedB)
+	if limitB > MaxDisplayRows {
+		limitB = MaxDisplayRows
+	}
+	for i := 0; i < limitB; i++ {
 		if i > 0 {
 			b.WriteByte(',')
 		}
@@ -335,6 +351,19 @@ func SnapshotJSON() string {
 	}
 	b.WriteString("]}")
 	return b.String()
+}
+
+func sanitizeIngressText(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c == '\n' || c == '\r' || c == '\t' {
+			b.WriteByte(' ')
+		} else if c >= 0x20 && c != 0x7f {
+			b.WriteByte(c)
+		}
+	}
+	return strings.TrimSpace(b.String())
 }
 
 func builderBetter(a, b *BuilderProfile) bool {
@@ -350,22 +379,36 @@ func builderBetter(a, b *BuilderProfile) bool {
 	return a.Address.String() < b.Address.String()
 }
 
+func mergeSortBuilders(arr []*BuilderProfile) []*BuilderProfile {
+	if len(arr) <= 1 {
+		return arr
+	}
+	mid := len(arr) / 2
+	left := mergeSortBuilders(arr[:mid])
+	right := mergeSortBuilders(arr[mid:])
+	res := make([]*BuilderProfile, 0, len(arr))
+	i, j := 0, 0
+	for i < len(left) && j < len(right) {
+		if builderBetter(left[i], right[j]) {
+			res = append(res, left[i])
+			i++
+		} else {
+			res = append(res, right[j])
+			j++
+		}
+	}
+	res = append(res, left[i:]...)
+	res = append(res, right[j:]...)
+	return res
+}
+
 func sortedBuilders() []*BuilderProfile {
 	out := make([]*BuilderProfile, 0, builders.Size())
 	builders.Iterate("", "", func(_ string, v any) bool {
 		out = append(out, v.(*BuilderProfile))
 		return false
 	})
-	for i := 1; i < len(out); i++ {
-		cur := out[i]
-		j := i - 1
-		for j >= 0 && builderBetter(cur, out[j]) {
-			out[j+1] = out[j]
-			j--
-		}
-		out[j+1] = cur
-	}
-	return out
+	return mergeSortBuilders(out)
 }
 
 func chipBetter(a, b *ChipEntry) bool {
@@ -381,6 +424,29 @@ func chipBetter(a, b *ChipEntry) bool {
 	return a.Slug < b.Slug
 }
 
+func mergeSortChips(arr []*ChipEntry, less func(a, b *ChipEntry) bool) []*ChipEntry {
+	if len(arr) <= 1 {
+		return arr
+	}
+	mid := len(arr) / 2
+	left := mergeSortChips(arr[:mid], less)
+	right := mergeSortChips(arr[mid:], less)
+	res := make([]*ChipEntry, 0, len(arr))
+	i, j := 0, 0
+	for i < len(left) && j < len(right) {
+		if less(left[i], right[j]) {
+			res = append(res, left[i])
+			i++
+		} else {
+			res = append(res, right[j])
+			j++
+		}
+	}
+	res = append(res, left[i:]...)
+	res = append(res, right[j:]...)
+	return res
+}
+
 func sortedChallengeChips(slugs []string) []*ChipEntry {
 	out := make([]*ChipEntry, 0, len(slugs))
 	for i := 0; i < len(slugs); i++ {
@@ -388,16 +454,7 @@ func sortedChallengeChips(slugs []string) []*ChipEntry {
 			out = append(out, v.(*ChipEntry))
 		}
 	}
-	for i := 1; i < len(out); i++ {
-		cur := out[i]
-		j := i - 1
-		for j >= 0 && chipBetter(cur, out[j]) {
-			out[j+1] = out[j]
-			j--
-		}
-		out[j+1] = cur
-	}
-	return out
+	return mergeSortChips(out, chipBetter)
 }
 
 func jsonStr(s string) string {

@@ -35,6 +35,14 @@ func Compile(c *Circuit, resolve ChipResolver) (*CompiledCircuit, error) {
 	instanceCounter := 0
 	totalNANDs := 0
 
+	appendFlat := func(g FlatGate) error {
+		if len(flat)+1 > MaxFlatOps {
+			return errors.New(ufmt.Sprintf("flattened circuit exceeds max %d total primitive ops", MaxFlatOps))
+		}
+		flat = append(flat, g)
+		return nil
+	}
+
 	var flattenCircuit func(cur *Circuit, prefix string, inputMap map[string]string, depth int) error
 	flattenCircuit = func(cur *Circuit, prefix string, inputMap map[string]string, depth int) error {
 		if depth > MaxChipDepth {
@@ -63,22 +71,26 @@ func Compile(c *Circuit, resolve ChipResolver) (*CompiledCircuit, error) {
 			case OpConst0, OpConst1:
 				outName := mapWire(st.Outputs[0])
 				wireDepth[outName] = 0
-				flat = append(flat, FlatGate{
+				if aerr := appendFlat(FlatGate{
 					Out:   outName,
 					Op:    st.Op,
 					Depth: 0,
-				})
+				}); aerr != nil {
+					return aerr
+				}
 			case OpBuf:
 				aName := mapWire(st.Args[0])
 				outName := mapWire(st.Outputs[0])
 				d := wireDepth[aName]
 				wireDepth[outName] = d
-				flat = append(flat, FlatGate{
+				if aerr := appendFlat(FlatGate{
 					Out:   outName,
 					Op:    OpBuf,
 					A:     aName,
 					Depth: d,
-				})
+				}); aerr != nil {
+					return aerr
+				}
 			case OpNAND:
 				if totalNANDs+1 > MaxFlatGates {
 					return errors.New(ufmt.Sprintf("flattened circuit exceeds max %d NAND gates", MaxFlatGates))
@@ -95,19 +107,24 @@ func Compile(c *Circuit, resolve ChipResolver) (*CompiledCircuit, error) {
 				d++
 				wireDepth[outName] = d
 				totalNANDs++
-				flat = append(flat, FlatGate{
+				if aerr := appendFlat(FlatGate{
 					Out:   outName,
 					Op:    OpNAND,
 					A:     aName,
 					B:     bName,
 					Depth: d,
-				})
+				}); aerr != nil {
+					return aerr
+				}
 			case OpChip:
 				if resolve == nil {
 					return errors.New(ufmt.Sprintf("line %d: chip:%s cannot be resolved (no resolver)", st.Line, st.ChipSlug))
 				}
 				if visiting[st.ChipSlug] {
 					return errors.New(ufmt.Sprintf("line %d: recursive chip cycle involving chip:%s", st.Line, st.ChipSlug))
+				}
+				if instanceCounter+1 > MaxChipInstances {
+					return errors.New(ufmt.Sprintf("flattened circuit exceeds max %d chip instances", MaxChipInstances))
 				}
 				sub, ok := resolve(st.ChipSlug)
 				if !ok || sub == nil {
@@ -143,12 +160,14 @@ func Compile(c *Circuit, resolve ChipResolver) (*CompiledCircuit, error) {
 					dstWire := mapWire(st.Outputs[k])
 					d := wireDepth[subOutWire]
 					wireDepth[dstWire] = d
-					flat = append(flat, FlatGate{
+					if aerr := appendFlat(FlatGate{
 						Out:   dstWire,
 						Op:    OpBuf,
 						A:     subOutWire,
 						Depth: d,
-					})
+					}); aerr != nil {
+						return aerr
+					}
 				}
 			default:
 				return errors.New(ufmt.Sprintf("line %d: unknown operation", st.Line))

@@ -3,16 +3,18 @@ package nandloom
 // Resource caps enforced during parsing, compilation, and simulation to keep
 // execution gas bounded inside GnoVM.
 const (
-	MaxNetlistBytes = 4096
-	MaxLines        = 128
-	MaxStatements   = 64
-	MaxInputs       = 12
-	MaxOutputs      = 8
-	MaxFlatGates    = 128
-	MaxChipDepth    = 6
-	MaxTestVectors  = 64
-	MaxIdentLen     = 24
-	MaxSlugLen      = 32
+	MaxNetlistBytes  = 4096
+	MaxLines         = 128
+	MaxStatements    = 64
+	MaxInputs        = 12
+	MaxOutputs       = 8
+	MaxFlatGates     = 128
+	MaxFlatOps       = 512
+	MaxChipInstances = 64
+	MaxChipDepth     = 6
+	MaxTestVectors   = 64
+	MaxIdentLen      = 24
+	MaxSlugLen       = 32
 )
 
 // OpKind identifies the operation executed by a netlist statement.

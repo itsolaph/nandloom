@@ -5,9 +5,13 @@ import (
 )
 
 const (
-	MaxTitleLen     = 64
-	MaxNotesLen     = 200
-	MaxImportersCap = 64
+	MaxTitleLen                = 64
+	MaxNotesLen                = 200
+	MaxImportersCap            = 64
+	MaxSubmissionsPerBuilder   = 64
+	MaxSubmissionsPerChallenge = 512
+	MaxDisplayRows             = 100
+	MaxSnapshotChips           = 200
 )
 
 // ChipEntry stores an immutable verified circuit published on-chain.

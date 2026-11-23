@@ -309,7 +309,11 @@ func renderChallenge(res *mux.ResponseWriter, req *mux.Request) {
 	b.WriteString("## Verified Submissions (Sorted by NANDs ↑, Depth ↑)\n\n")
 	b.WriteString("| Rank | Chip | Title | NANDs | Depth | Sub-Chips | Reuses | Author |\n")
 	b.WriteString("|---|---|---|---|---|---|---|---|\n")
-	for i := 0; i < len(ranked); i++ {
+	rankedLimit := len(ranked)
+	if rankedLimit > MaxDisplayRows {
+		rankedLimit = MaxDisplayRows
+	}
+	for i := 0; i < rankedLimit; i++ {
 		e := ranked[i]
 		rankStr := ufmt.Sprintf("#%d", i+1)
 		if i == 0 {
@@ -319,6 +323,9 @@ func renderChallenge(res *mux.ResponseWriter, req *mux.Request) {
 			rankStr, e.Slug, realmLink("chip/"+e.Slug),
 			sanitize.TableCell(e.Title), e.NANDCount, e.Depth,
 			len(e.ImportedChips), e.ReuseCount, shortAddr(e.Author)))
+	}
+	if len(ranked) > rankedLimit {
+		b.WriteString(ufmt.Sprintf("\n*Showing top %d of %d verified submissions.*\n", rankedLimit, len(ranked)))
 	}
 
 	// Sample Truth Table (up to 8 vectors)
@@ -431,24 +438,20 @@ func renderChips(res *mux.ResponseWriter, _ *mux.Request) {
 		all = append(all, v.(*ChipEntry))
 		return false
 	})
-	for i := 1; i < len(all); i++ {
-		cur := all[i]
-		j := i - 1
-		for j >= 0 && chipLibraryBetter(cur, all[j]) {
-			all[j+1] = all[j]
-			j--
-		}
-		all[j+1] = cur
+	all = mergeSortChips(all, chipLibraryBetter)
+	limit := len(all)
+	if limit > MaxDisplayRows {
+		limit = MaxDisplayRows
 	}
 
 	var b strings.Builder
 	b.WriteString("# Verified Composable Chip Library\n\n")
-	b.WriteString("Every chip below passed exhaustive on-chain verification and is permanently importable via `chip:<slug>(...)`.\n\n")
+	b.WriteString(ufmt.Sprintf("Showing top %d of %d verified chips permanently importable via `chip:<slug>(...)`.\n\n", limit, len(all)))
 	b.WriteString(renderNav("chips"))
 
 	b.WriteString("| Chip | Challenge | Title | NANDs | Depth | Imports | Reused By | Author |\n")
 	b.WriteString("|---|---|---|---|---|---|---|---|\n")
-	for i := 0; i < len(all); i++ {
+	for i := 0; i < limit; i++ {
 		e := all[i]
 		b.WriteString(ufmt.Sprintf("| [`%s`](%s) | [`%s`](%s) | %s | **%d** | %d | %d | **%d** | `%s` |\n",
 			e.Slug, realmLink("chip/"+e.Slug),
@@ -469,7 +472,11 @@ func renderLeaderboard(res *mux.ResponseWriter, _ *mux.Request) {
 	b.WriteString("| Rank | Builder | Records Held | Sub-Chip Reuses | Challenges Solved | Verified Chips |\n")
 	b.WriteString("|---|---|---|---|---|---|\n")
 	sb := sortedBuilders()
-	for i := 0; i < len(sb); i++ {
+	limitB := len(sb)
+	if limitB > MaxDisplayRows {
+		limitB = MaxDisplayRows
+	}
+	for i := 0; i < limitB; i++ {
 		bp := sb[i]
 		b.WriteString(ufmt.Sprintf("| #%d | `%s` | **%d** | **%d** | %d / %d | %d |\n",
 			i+1, shortAddr(bp.Address), bp.RecordsHeld, bp.TotalReuses,

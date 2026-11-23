@@ -276,6 +276,30 @@ y = chip:big16(w8)`
 	if vr.FailInput != "00" || vr.FailExpected != "0" || vr.FailActual != "1" {
 		t.Fatalf("unexpected counterexample: in=%s exp=%s act=%s", vr.FailInput, vr.FailExpected, vr.FailActual)
 	}
+
+	// 7. Zero-NAND buf/chip fan-out bomb must be stopped by MaxChipInstances / MaxFlatOps
+	bufLeaf, _ := Parse("in a\nout y\nw1 = buf(a)\nw2 = buf(w1)\nw3 = buf(w2)\nw4 = buf(w3)\ny = buf(w4)")
+	bufMid1, _ := Parse("in a\nout y\nt1 = chip:leaf(a)\nt2 = chip:leaf(t1)\nt3 = chip:leaf(t2)\nt4 = chip:leaf(t3)\nt5 = chip:leaf(t4)\ny = buf(t5)")
+	bufMid2, _ := Parse("in a\nout y\nt1 = chip:mid1(a)\nt2 = chip:mid1(t1)\nt3 = chip:mid1(t2)\nt4 = chip:mid1(t3)\nt5 = chip:mid1(t4)\ny = buf(t5)")
+	bufBomb, _ := Parse("in a\nout y\nt1 = chip:mid2(a)\nt2 = chip:mid2(t1)\nt3 = chip:mid2(t2)\nt4 = chip:mid2(t3)\nt5 = chip:mid2(t4)\ny = buf(t5)")
+	bombReg := map[string]*Circuit{"leaf": bufLeaf, "mid1": bufMid1, "mid2": bufMid2}
+	if _, err := Compile(bufBomb, func(s string) (*Circuit, bool) { c, ok := bombReg[s]; return c, ok }); err == nil {
+		t.Fatalf("expected nested zero-NAND buf bomb to hit instance/op cap")
+	}
+
+	// 8. ExportGno safely mangles Go keywords used as wire identifiers
+	kwAST, err := Parse("in if, map\nout return\nfor = nand(if, map)\nreturn = nand(for, for)")
+	if err != nil {
+		t.Fatalf("parse keyword circuit: %v", err)
+	}
+	kwCC, err := Compile(kwAST, nil)
+	if err != nil {
+		t.Fatalf("compile keyword circuit: %v", err)
+	}
+	kwGo := ExportGno("kw_test", kwCC)
+	if !strings.Contains(kwGo, "func ChipKwTest(w_if, w_map bool) (w_return bool)") || !strings.Contains(kwGo, "w_for := !(w_if && w_map)") {
+		t.Fatalf("ExportGno failed to mangle Go keywords:\n%s", kwGo)
+	}
 }
 
 func TestSVGRenderingAndEscaping(t *testing.T) {
