@@ -11,7 +11,7 @@ Build combinational circuits out of universal `NAND` gates, import verified comm
 - **Onyx Pure Package (`onyx-1`):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
 - **Deployment Manifest:** [`deployments/onyx-1.json`](deployments/onyx-1.json)
 
-> **Onyx activation note:** Both `p/nandloom/v0` (block `1344341`) and `r/nandloom/v0` (block `1344342`) succeeded on `onyx-1` and appear in GnoScope. Because `onyx-1` enforces `vm:p:code_submission_policy = "inert"`, `gnoweb` returns 404 on newly deployed user paths until a network approver runs `MsgEnablePackage`. Every `gnoweb` route, interactive pin toggle, `<gno-form>` sandbox, and `vm/qeval` call was verified live on `gnodev v1.8.0-rc.1`, and the companion at [nandloom.pages.dev](https://nandloom.pages.dev) runs the exact same engine in-browser right now.
+> **Onyx activation note:** Both `p/nandloom/v0` (block `1345088`) and `r/nandloom/v0` (block `1345089`) succeeded on `onyx-1` and appear in GnoScope. Because `onyx-1` enforces `vm:p:code_submission_policy = "inert"`, `gnoweb` returns 404 on newly deployed user paths until a network approver runs `MsgEnablePackage`. Every `gnoweb` route, interactive pin toggle, `<gno-form>` sandbox, and `vm/qeval` call was verified live on `gnodev v1.8.0-rc.1`, and the companion at [nandloom.pages.dev](https://nandloom.pages.dev) runs the exact same engine in-browser right now.
 
 ## Live On-Chain SVG Output (Rendered by GnoVM)
 
@@ -37,8 +37,8 @@ Most on-chain games fight the chain they live on. GnoVM is an actual Go interpre
 
 | Artifact | Path / Height | Transaction Hash (Base64) | Gas Used |
 |---|---|---|---|
-| Pure Package | `gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1344341`) | `mBW3bE+BHrzD1cPnv3SyKEV12VmagwXQkPE2aNnC6+M=` | `84,532,169` |
-| Stateful Realm | `gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1344342`) | `qvo+ni7NPoPf0Jvez81VbYaj+JDQnq7oU6N6/bhimNM=` | `56,360,696` |
+| Pure Package | `gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1345088`) | `eKrCGDqhw7m1F5++N1D9UC11rMztgbGqbUt9iu0czlA=` | `90,016,760` |
+| Stateful Realm | `gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1345089`) | `EKtxNXva/Xkt4QFpm+kEM4SMG2sIPD9PFSD1FtJOITw=` | `59,786,208` |
 | Companion Bench | [https://nandloom.pages.dev](https://nandloom.pages.dev) | Static Cloudflare Pages deploy | 0 (client + Onyx RPC) |
 
 ## Challenge Ladder & Optimization Gap

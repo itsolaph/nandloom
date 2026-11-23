@@ -780,7 +780,7 @@ async function probeOnyxLive() {
         return snap;
       }
     }
-    statusEl.textContent = `Onyx block ${height} live; realm #1344342 awaiting activation (local engine active)`;
+    statusEl.textContent = `Onyx block ${height} live; realm #1345089 awaiting activation (local engine active)`;
   } catch {
     statusEl.textContent = "Onyx RPC unreachable from browser; local bit-exact Gno engine active";
   }
