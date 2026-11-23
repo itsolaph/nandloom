@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nandloom: Composable On-Chain Silicon on Gno.land</title>
+  <meta name="description" content="Wire universal NAND gates, compose verified on-chain sub-chips, and simulate live digital schematics inside GnoVM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="wordmark" href="#top">Nandloom</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#ladder">Challenges</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#registry">Chip registry</a>
+      </nav>
+      <a class="btn btn--nav" href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0" target="_blank" rel="noopener">Open gnoweb realm</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Wire NANDs. Ship silicon on Gno.</h1>
+          <p class="hero-lede">Wire NAND gates, compose on-chain chips, and simulate circuits without gas.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#workbench">Open circuit bench</a>
+            <a class="btn" href="#ladder">Inspect challenge board</a>
+          </div>
+          <div class="chain-status" role="status" aria-live="polite">
+            <span class="status-swatch" aria-hidden="true"></span>
+            <span id="chain-status-text">Connecting to Gno.land Onyx testnet RPC…</span>
+          </div>
+        </div>
+
+        <div class="hero-plate" aria-label="Interactive 4-bit ripple carry adder preview">
+          <div class="plate-head">
+            <span class="plate-title" id="hero-chip-name">adder4_ref live 4-bit carry ripple</span>
+            <div class="plate-metrics">
+              <span>NANDs <strong id="hero-nands">60</strong></span>
+              <span>Depth <strong id="hero-depth">19</strong></span>
+            </div>
+          </div>
+          <div class="plate-svg-stage" id="hero-svg-stage">
+            <p>Enable JavaScript to toggle live logic inputs, or open the zero-JS gnoweb realm directly on Onyx.</p>
+          </div>
+          <div class="switch-strip">
+            <div class="pin-buttons" id="hero-pin-buttons" aria-label="Toggle 4-bit adder inputs"></div>
+            <div class="pin-readout" id="hero-readout">15 + 0 + 1 = 16 (00001)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band--ink" id="ladder">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Eight levels, one universal gate.</h2>
+            <p class="section-sub">Every verified chip flattens recursively to primitive NAND gates so area and propagation depth cannot be gamed.</p>
+          </div>
+          <div class="tier-cells" role="group" aria-label="Filter challenge tier">
+            <button type="button" class="tier-cell" data-tier="all" aria-pressed="true">All</button>
+            <button type="button" class="tier-cell" data-tier="1" aria-pressed="false">Tier 1</button>
+            <button type="button" class="tier-cell" data-tier="2" aria-pressed="false">Tier 2</button>
+            <button type="button" class="tier-cell" data-tier="3" aria-pressed="false">Tier 3</button>
+            <button type="button" class="tier-cell" data-tier="4" aria-pressed="false">Tier 4</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Challenge</th>
+                <th>Best area</th>
+                <th>Best depth</th>
+                <th>Target</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="challenge-board-body">
+              <tr>
+                <td>Foundations</td>
+                <td><strong>Inverter (NOT)</strong></td>
+                <td><span class="board-figure">1</span><span class="board-unit">NAND</span></td>
+                <td><span class="board-figure">1</span><span class="board-unit">depth</span></td>
+                <td><span class="par-badge">At par (1)</span></td>
+                <td>Loaded in gnoweb</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band--paper" id="workbench">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Test before you burn gas.</h2>
+            <p class="section-sub">The browser engine mirrors the GnoVM parser, Kahn cycle check, sub-chip flattener, and 64-vector verifier bit for bit.</p>
+          </div>
+          <div class="preset-row" aria-label="Load reference and optimized presets">
+            <button type="button" class="btn btn--compact" data-preset="ha5">5-NAND Half Adder</button>
+            <button type="button" class="btn btn--compact" data-preset="fa9">9-NAND Full Adder</button>
+            <button type="button" class="btn btn--compact" data-preset="a4ref">Composed 4-Bit Adder</button>
+            <button type="button" class="btn btn--compact" data-preset="cycle">Test Cycle Reject</button>
+          </div>
+        </div>
+
+        <div class="bench-grid">
+          <div class="bench-panel">
+            <div class="panel-bar">
+              <strong>Netlist editor</strong>
+              <span>Pure NAND plus chip imports</span>
+            </div>
+            <div class="panel-body">
+              <div class="field-row">
+                <div class="field">
+                  <label for="lab-challenge">Challenge</label>
+                  <select id="lab-challenge" class="control"></select>
+                </div>
+                <div class="field">
+                  <label for="lab-bits">Live input bits</label>
+                  <input id="lab-bits" class="control" type="text" value="11" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="lab-slug">Chip slug</label>
+                  <input id="lab-slug" class="control" type="text" value="half_adder_v1" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="lab-title">Chip title</label>
+                  <input id="lab-title" class="control" type="text" value="Half Adder design" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lab-netlist">Netlist source</label>
+                <textarea id="lab-netlist" class="control" spellcheck="false"></textarea>
+              </div>
+
+              <div id="lab-verdict" class="verdict-box verdict-box--pass" role="status" aria-live="polite">
+                Ready to verify circuit.
+              </div>
+
+              <div class="publish-bar">
+                <button type="button" id="btn-adena" class="btn btn--primary btn--compact">Submit via Adena</button>
+                <button type="button" id="btn-copy-cli" class="btn btn--compact">Copy gnokey call</button>
+              </div>
+              <p class="publish-note" id="adena-status">Or submit directly inside gnoweb without leaving the realm page.</p>
+              <pre class="code-block" id="lab-cli-out"></pre>
+            </div>
+          </div>
+
+          <div class="bench-panel">
+            <div class="panel-bar">
+              <strong>Live output</strong>
+              <div class="tab-cells" role="tablist" aria-label="Output inspection view">
+                <button type="button" class="tab-cell" role="tab" data-tab="schematic" aria-selected="true">Schematic</button>
+                <button type="button" class="tab-cell" role="tab" data-tab="waveform" aria-selected="false">Waveform</button>
+                <button type="button" class="tab-cell" role="tab" data-tab="gno" aria-selected="false">Gno code</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="plate-svg-stage" id="lab-svg-out"></div>
+              <div class="plate-svg-stage is-hidden" id="lab-wave-out"></div>
+              <pre class="code-block is-hidden" id="lab-gno-out"></pre>
+              <div class="lab-probe-bar">
+                <div class="pin-buttons" id="lab-pin-buttons" aria-label="Toggle workbench input pins"></div>
+                <div class="lab-out-readout" id="lab-out-readout">OUT: 01</div>
+              </div>
+              <div class="vector-probe-wrap">
+                <table class="vector-table" aria-label="Test vector verification probe">
+                  <thead>
+                    <tr>
+                      <th>Vector</th>
+                      <th>Input</th>
+                      <th>Expected</th>
+                      <th>Actual</th>
+                      <th>Check</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lab-vector-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band--paper-alt" id="registry">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Immutable building blocks.</h2>
+            <p class="section-sub">Once verified, a chip never changes. Higher circuits import it by slug and credit its reuse counter on-chain.</p>
+          </div>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-plate">
+            <span class="step-num">01</span>
+            <h3>Parse and cap</h3>
+            <p>Strict ASCII grammar bounded at 128 flattened NANDs and 6 nesting layers.</p>
+          </div>
+          <div class="step-plate">
+            <span class="step-num">02</span>
+            <h3>Check cycles</h3>
+            <p>Kahn topological sort rejects feedback loops and computes exact gate depth.</p>
+          </div>
+          <div class="step-plate">
+            <span class="step-num">03</span>
+            <h3>Verify vectors</h3>
+            <p>Single-pass simulation tests every corner case and prints the exact failing vector.</p>
+          </div>
+          <div class="step-plate">
+            <span class="step-num">04</span>
+            <h3>Compose on Gno</h3>
+            <p>Other realms call EvalChip directly or import p/nandloom/v0 as pure Go.</p>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <table class="registry-table">
+            <thead>
+              <tr>
+                <th>Slug</th>
+                <th>Challenge</th>
+                <th>NANDs</th>
+                <th>Depth</th>
+                <th>Imports</th>
+                <th>Reused by</th>
+                <th>Bench</th>
+              </tr>
+            </thead>
+            <tbody id="registry-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-mast">
+      <span class="wordmark">Nandloom</span>
+      <div class="footer-links">
+        <a href="https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0" target="_blank" rel="noopener">Pure package p/nandloom/v0</a>
+        <a href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0" target="_blank" rel="noopener">Stateful realm r/nandloom/v0</a>
+        <a href="https://docs.gno.land/resources/gnoland-networks" target="_blank" rel="noopener">Gno.land Onyx network</a>
+      </div>
+      <p class="footer-meta">Package deploy block 1344341, Realm deploy block 1344342 on onyx-1. Built for Gnome Tavern Hackathon.</p>
+    </div>
+  </footer>
+
+  <script src="./engine.js"></script>
+</body>
+</html>
