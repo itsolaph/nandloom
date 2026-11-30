@@ -3,54 +3,83 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nandloom: Composable On-Chain Silicon on Gno.land</title>
-  <meta name="description" content="Wire universal NAND gates, compose verified on-chain sub-chips, and simulate live digital schematics inside GnoVM." />
+  <title>Nandloom — Composable On-Chain Silicon on Gno.land</title>
+  <meta name="description" content="Wire universal NAND gates, compose verified community chips on Gno.land, and inspect live schematics and waveforms with zero wallet required." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f12'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%231d5bff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-bar">
-      <a class="wordmark" href="#top">Nandloom</a>
+      <a class="wordmark" href="#top">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>Nandloom</span>
+      </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#ladder">Challenges</a>
+        <a href="#specimen">Specimen</a>
+        <a href="#story">How it works</a>
+        <a href="#ladder">Ladder</a>
         <a href="#workbench">Workbench</a>
-        <a href="#registry">Chip registry</a>
+        <a href="#registry">Registry</a>
       </nav>
-      <a class="btn btn--nav" href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2" target="_blank" rel="noopener">Open gnoweb realm</a>
+      <a class="btn btn--nav" href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2" target="_blank" rel="noopener">Open on Onyx</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-grid">
+      <div class="hero-media" aria-hidden="true">
+        <img src="./assets/hero-die.jpg" alt="" />
+      </div>
+
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1>Wire NANDs. Ship silicon on Gno.</h1>
-          <p class="hero-lede">Wire NAND gates, compose on-chain chips, and simulate circuits without gas.</p>
+          <h1>Build silicon from one gate.</h1>
+          <p class="hero-lede">Wire universal NAND circuits, compose verified community chips on Gno.land, and watch every bit propagate live inside GnoVM.</p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#workbench">Open circuit bench</a>
-            <a class="btn" href="#ladder">Inspect challenge board</a>
+            <a class="btn btn--primary" href="#workbench">Launch circuit bench</a>
+            <a class="btn btn--ghost-light" href="#specimen">Inspect live specimen</a>
           </div>
+        </div>
+      </div>
+
+      <div class="hero-footer-bar">
+        <div class="wrap hero-footer-inner">
           <div class="chain-status" role="status" aria-live="polite">
             <span class="status-swatch" aria-hidden="true"></span>
             <span id="chain-status-text">Connecting to Gno.land Onyx testnet RPC…</span>
           </div>
+          <div class="hero-facts">
+            <span><strong>11</strong> verified chips on Onyx</span>
+            <span><strong>36 NANDs</strong> current 4-bit adder record</span>
+            <span><strong>Zero gas</strong> to simulate in gnoweb</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light" id="specimen">
+      <div class="wrap">
+        <div class="editorial-intro">
+          <h2>One universal primitive. Complete on-chain machines.</h2>
+          <p class="section-sub">Every circuit in Nandloom compiles down to raw NAND gates inside GnoVM, renders its own SVG schematic and oscilloscope trace, and lets anyone toggle input pins live without a wallet.</p>
         </div>
 
-        <div class="hero-plate" aria-label="Interactive 4-bit ripple carry adder preview">
+        <div class="specimen-plate" aria-label="Interactive 4-bit ripple carry adder preview">
           <div class="plate-head">
-            <span class="plate-title" id="hero-chip-name">adder4_ref live 4-bit carry ripple</span>
+            <span class="plate-title" id="hero-chip-name">adder4_opt live 4-bit carry ripple</span>
             <div class="plate-metrics">
-              <span>NANDs <strong id="hero-nands">60</strong></span>
-              <span>Depth <strong id="hero-depth">19</strong></span>
+              <span>Area <strong id="hero-nands">36</strong> NANDs</span>
+              <span>Latency <strong id="hero-depth">12</strong> depth</span>
             </div>
           </div>
           <div class="plate-svg-stage" id="hero-svg-stage">
             <p>Enable JavaScript to toggle live logic inputs, or open the zero-JS gnoweb realm directly on Onyx.</p>
           </div>
-          <div class="pan-hint" aria-hidden="true">Scroll schematic horizontally to inspect all stages -></div>
+          <div class="pan-hint" aria-hidden="true">Drag or scroll the schematic horizontally to trace every carry stage</div>
           <div class="switch-strip">
             <div class="pin-buttons" id="hero-pin-buttons" aria-label="Toggle 4-bit adder inputs"></div>
             <div class="pin-readout" id="hero-readout">15 + 0 + 1 = 16 (sum=0000, cout=1)</div>
@@ -59,12 +88,49 @@
       </div>
     </section>
 
-    <section class="band--ink" id="ladder">
+    <section class="band band--stone" id="story">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Eight levels, one universal gate.</h2>
-            <p class="section-sub">Every verified chip flattens recursively to primitive NAND gates so area and propagation depth cannot be gamed.</p>
+            <h2>From plain netlist to immutable silicon.</h2>
+            <p class="section-sub">No off-chain judge, no trusted server. Parsing, cycle detection, flattening, and exhaustive vector testing run deterministically in pure Gno.</p>
+          </div>
+        </div>
+
+        <div class="photo-grid">
+          <article class="story-item">
+            <div class="story-photo">
+              <img src="./assets/step-wire.jpg" alt="Ceramic breadboard with copper jumper wires and steel test probe on dark basalt" />
+            </div>
+            <h3>Wire pure NAND logic</h3>
+            <p>Write clean ASCII netlists bounded at 128 flattened gates and 6 nesting layers. Kahn topological sorting rejects combinational loops on sight.</p>
+          </article>
+
+          <article class="story-item">
+            <div class="story-photo">
+              <img src="./assets/step-verify.jpg" alt="Anodized aluminum oscilloscope displaying cobalt and white digital logic square waves" />
+            </div>
+            <h3>Verify every vector on-chain</h3>
+            <p>Single-pass simulation tests up to 64 corner-case vectors inside GnoVM and generates live schematic and oscilloscope SVGs with zero JavaScript.</p>
+          </article>
+
+          <article class="story-item">
+            <div class="story-photo">
+              <img src="./assets/step-compose.jpg" alt="Four modular matte-slate microchip blocks with gold pins ascending on basalt" />
+            </div>
+            <h3>Compose community chips</h3>
+            <p>Import any verified chip by slug, beat active area and depth records, credit upstream authors on-chain, or call EvalChip from another Gno realm.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--dark" id="ladder">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Eight challenges, zero shortcuts.</h2>
+            <p class="section-sub">Sub-chip imports flatten recursively to primitive NAND gates before scoring, so area and propagation depth can never be hidden.</p>
           </div>
           <div class="tier-cells" role="group" aria-label="Filter challenge tier">
             <button type="button" class="tier-cell" data-tier="all" aria-pressed="true">All</button>
@@ -102,12 +168,12 @@
       </div>
     </section>
 
-    <section class="band--paper" id="workbench">
+    <section class="band band--light" id="workbench">
       <div class="wrap">
         <div class="section-head">
           <div>
             <h2>Test before you burn gas.</h2>
-            <p class="section-sub">The browser engine mirrors the GnoVM parser, Kahn cycle check, sub-chip flattener, and 64-vector verifier bit for bit.</p>
+            <p class="section-sub">The browser engine mirrors the GnoVM parser, cycle check, flattener, and 64-vector verifier bit for bit. Load a preset or write your own netlist.</p>
           </div>
           <div class="preset-row" aria-label="Load reference and optimized presets">
             <button type="button" class="btn btn--compact" data-preset="ha5">5-NAND Half Adder</button>
@@ -201,35 +267,12 @@
       </div>
     </section>
 
-    <section class="band--paper-alt" id="registry">
+    <section class="band band--stone" id="registry">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Immutable building blocks.</h2>
-            <p class="section-sub">Once verified, a chip never changes. Higher circuits import it by slug and credit its reuse counter on-chain.</p>
-          </div>
-        </div>
-
-        <div class="steps-row">
-          <div class="step-plate">
-            <span class="step-num">01</span>
-            <h3>Parse and cap</h3>
-            <p>Strict ASCII grammar bounded at 128 flattened NANDs and 6 nesting layers.</p>
-          </div>
-          <div class="step-plate">
-            <span class="step-num">02</span>
-            <h3>Check cycles</h3>
-            <p>Kahn topological sort rejects feedback loops and computes exact gate depth.</p>
-          </div>
-          <div class="step-plate">
-            <span class="step-num">03</span>
-            <h3>Verify vectors</h3>
-            <p>Single-pass simulation tests every corner case and prints the exact failing vector.</p>
-          </div>
-          <div class="step-plate">
-            <span class="step-num">04</span>
-            <h3>Compose on Gno</h3>
-            <p>Other realms call EvalChip directly or import p/nandloom/v0 as pure Go.</p>
+            <h2>Immutable chip registry.</h2>
+            <p class="section-sub">Once verified on Onyx, a chip never changes. Higher circuits import it by slug and increment its on-chain reuse counter.</p>
           </div>
         </div>
 
@@ -254,14 +297,24 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-mast">
-      <span class="wordmark">Nandloom</span>
-      <div class="footer-links">
-        <a href="https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0" target="_blank" rel="noopener">Pure package p/nandloom/v0</a>
-        <a href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2" target="_blank" rel="noopener">Stateful realm r/nandloom/v2</a>
-        <a href="https://docs.gno.land/resources/gnoland-networks" target="_blank" rel="noopener">Gno.land Onyx network</a>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="wordmark" href="#top">
+            <span class="wordmark-mark" aria-hidden="true"></span>
+            <span>Nandloom</span>
+          </a>
+          <p>Composable on-chain digital logic simulator, circuit verifier, and SVG schematic arena built in pure Gno.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0" target="_blank" rel="noopener">Pure package p/nandloom/v0</a>
+          <a href="https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2" target="_blank" rel="noopener">Stateful realm r/nandloom/v2</a>
+          <a href="https://github.com/itsolaph/nandloom" target="_blank" rel="noopener">GitHub repository</a>
+          <a href="https://youtu.be/gBFnxSionHI" target="_blank" rel="noopener">Demo video</a>
+          <a href="https://docs.gno.land/resources/gnoland-networks" target="_blank" rel="noopener">Onyx network</a>
+        </div>
       </div>
-      <p class="footer-meta">Package deploy block 1345088, Realm deploy block 1345089 on onyx-1. Built for Gnome Tavern Hackathon.</p>
+      <p class="footer-meta">Live on Gno.land Onyx (onyx-1): p/nandloom/v0 at block 1345088, r/nandloom/v2 at block 1514638. Built for Gnome Tavern Hackathon.</p>
     </div>
   </footer>
 

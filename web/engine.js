@@ -780,7 +780,7 @@ async function probeOnyxLive() {
         return snap;
       }
     }
-    statusEl.textContent = `Onyx block ${height} live; realm #1345089 awaiting activation (local engine active)`;
+    statusEl.textContent = `Onyx block ${height} live; local bit-exact Gno engine active`;
   } catch {
     statusEl.textContent = "Onyx RPC unreachable from browser; local bit-exact Gno engine active";
   }
@@ -797,22 +797,32 @@ function bootstrapLocalState(liveSnap) {
   const list = liveSnap?.chips?.length ? liveSnap.chips : SEEDED_CHIPS;
   const resolve = (slug) => chipRegistry.get(slug)?.ast || null;
 
-  for (const item of list) {
-    try {
-      const ast = parseNetlist(item.netlist);
-      const cc = compileCircuit(ast, resolve);
-      chipRegistry.set(item.slug, {
-        ...item,
-        ast,
-        compiled: cc,
-        nands: cc.nandCount,
-        depth: cc.maxDepth,
-        imports: cc.importedChips,
-        reuses: 0,
-      });
-    } catch {
-      // skip malformed external entry if any
+  // Multi-pass topological resolution so alphabetically-ordered AVL snapshots
+  // (e.g. adder4_opt before full_adder_opt, and2_ref before not1_ref) resolve cleanly.
+  let pending = [...list];
+  for (let pass = 0; pass < 8 && pending.length > 0; pass++) {
+    const nextPending = [];
+    let progressed = false;
+    for (const item of pending) {
+      try {
+        const ast = parseNetlist(item.netlist);
+        const cc = compileCircuit(ast, resolve);
+        chipRegistry.set(item.slug, {
+          ...item,
+          ast,
+          compiled: cc,
+          nands: cc.nandCount,
+          depth: cc.maxDepth,
+          imports: cc.importedChips,
+          reuses: 0,
+        });
+        progressed = true;
+      } catch {
+        nextPending.push(item);
+      }
     }
+    pending = nextPending;
+    if (!progressed) break;
   }
   // Recompute reuse counts & challenge records deterministically
   for (const entry of chipRegistry.values()) {
