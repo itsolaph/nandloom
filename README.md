@@ -8,11 +8,11 @@ Build combinational circuits out of universal `NAND` gates, import verified comm
 
 - **Interactive Web Companion (Live):** [https://nandloom.pages.dev](https://nandloom.pages.dev)
 - **Demo Video (60fps Walkthrough):** [https://youtu.be/gBFnxSionHI](https://youtu.be/gBFnxSionHI)
-- **Onyx Testnet Realm (`onyx-1`):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
-- **Onyx Pure Package (`onyx-1`):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
+- **Onyx Testnet Realm (`onyx-1`, LIVE):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2`](https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2)
+- **Onyx Pure Package (`onyx-1`, LIVE):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
 - **Deployment Manifest:** [`deployments/onyx-1.json`](deployments/onyx-1.json)
 
-> **Onyx activation note:** Both `p/nandloom/v0` (block `1345088`) and `r/nandloom/v0` (block `1345089`) succeeded on `onyx-1` and appear in GnoScope. Because `onyx-1` enforces `vm:p:code_submission_policy = "inert"`, `gnoweb` returns 404 on newly deployed user paths until a network approver runs `MsgEnablePackage`. Every `gnoweb` route, interactive pin toggle, `<gno-form>` sandbox, and `vm/qeval` call was verified live on `gnodev v1.8.0-rc.1`, and the companion at [nandloom.pages.dev](https://nandloom.pages.dev) runs the exact same engine in-browser right now.
+> **Live on Onyx (`onyx-1`):** Both `p/nandloom/v0` (block `1345088`) and zero-init `r/nandloom/v2` (block `1514638`) passed GPAS and are **live HTTP 200 on `onyx.testnets.gno.land`** with 11 verified on-chain chips (8 reference chips + 3 record-beating `player2` submissions: `half_adder_opt` 5 NANDs, `full_adder_opt` 9 NANDs, and `adder4_opt` 36 NANDs / depth 12). Click any chip or toggle pins directly inside `gnoweb` with zero wallet required, or open the companion bench at [nandloom.pages.dev](https://nandloom.pages.dev).
 
 ## Live On-Chain SVG Output (Rendered by GnoVM)
 
@@ -38,8 +38,11 @@ Most on-chain games fight the chain they live on. GnoVM is an actual Go interpre
 
 | Artifact | Path / Height | Transaction Hash (Base64) | Gas Used |
 |---|---|---|---|
-| Pure Package | `gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1345088`) | `eKrCGDqhw7m1F5++N1D9UC11rMztgbGqbUt9iu0czlA=` | `90,016,760` |
-| Stateful Realm | `gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1345089`) | `EKtxNXva/Xkt4QFpm+kEM4SMG2sIPD9PFSD1FtJOITw=` | `59,786,208` |
+| Pure Package (LIVE) | `gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0` (Block `1345088`) | `eKrCGDqhw7m1F5++N1D9UC11rMztgbGqbUt9iu0czlA=` | `90,016,760` |
+| Stateful Realm (LIVE) | `gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2` (Block `1514638`) | `tP5zuX0pOyLlbV3ftfq4Sc3xP6jCy0uRuXp3m5JxOVU=` | `60,630,984` |
+| `player2` Record: `half_adder_opt` | 5 NANDs, depth 3 (Block `1514697`) | `CMYTl/Hf9q4vfYaRja9OtK3CdZdsr9WJ3dNmhxCYOKM=` | `27,960,311` |
+| `player2` Record: `full_adder_opt` | 9 NANDs, depth 6 (Block `1514698`) | `USfechPWBl4mA2DkJxbzP+hkZhnWb5W+346ESfb3ysY=` | `37,517,299` |
+| `player2` Record: `adder4_opt` | 36 NANDs, depth 12 (Block `1514699`) | `KFBMcyMw/QArNAw0hjKoF1vCqxwpPWxogrs1cDiVezE=` | `115,532,381` |
 | Companion Bench | [https://nandloom.pages.dev](https://nandloom.pages.dev) | Static Cloudflare Pages deploy | 0 (client + Onyx RPC) |
 
 ## Challenge Ladder & Optimization Gap

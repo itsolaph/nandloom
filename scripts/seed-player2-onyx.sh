@@ -13,7 +13,7 @@ fi
 GNOKEY="${GNOKEY:-$HOME/.local/bin/gnokey}"
 REMOTE="${GNO_REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 CHAINID="${GNO_CHAINID:-onyx-1}"
-RLM_PATH="gno.land/r/${DEPLOYER_ADDR}/nandloom/v0"
+RLM_PATH="gno.land/r/${DEPLOYER_ADDR}/nandloom/v2"
 
 call_submit() {
   local ch="$1" slug="$2" title="$3" notes="$4" netlist="$5"

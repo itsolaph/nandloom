@@ -5,26 +5,29 @@
   "gnoscope": "https://gnoscope.com",
   "companion_web": "https://nandloom.pages.dev",
   "deployer": "g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j",
+  "player2": "g1vcx0lmwderv3a75hk372nvfeftt64d9acuyg28",
   "gno_version": "v1.8.0-rc.1",
   "packages": [
     {
       "path": "gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0",
       "kind": "pure_package",
+      "status": "active",
       "block_height": 1345088,
       "tx_hash_base64": "eKrCGDqhw7m1F5++N1D9UC11rMztgbGqbUt9iu0czlA=",
       "gas_used": 90016760,
       "url": "https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0"
     },
     {
-      "path": "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0",
+      "path": "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2",
       "kind": "realm",
-      "block_height": 1345089,
-      "tx_hash_base64": "EKtxNXva/Xkt4QFpm+kEM4SMG2sIPD9PFSD1FtJOITw=",
-      "gas_used": 59786208,
-      "url": "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0"
+      "status": "active",
+      "block_height": 1514638,
+      "tx_hash_base64": "tP5zuX0pOyLlbV3ftfq4Sc3xP6jCy0uRuXp3m5JxOVU=",
+      "gas_used": 60630984,
+      "url": "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2"
     }
   ],
-  "seeded_chips": [
+  "seeded_reference_chips": [
     "not1_ref",
     "and2_ref",
     "or2_ref",
@@ -34,6 +37,32 @@
     "full_adder_ref",
     "adder4_ref"
   ],
-  "onyx_submission_policy": "inert",
-  "notes": "Both packages landed on onyx-1 and are indexed on GnoScope. Onyx runs vm:p:code_submission_policy=inert, so gnoweb serves 404 until a chain approver runs MsgEnablePackage. All 9 gnoweb routes and EvalChip/SnapshotJSON queries were verified end-to-end against gnodev v1.8.0-rc.1."
+  "player2_record_txs": [
+    {
+      "slug": "half_adder_opt",
+      "challenge": "half_adder",
+      "nands": 5,
+      "depth": 3,
+      "block_height": 1514697,
+      "tx_hash_base64": "CMYTl/Hf9q4vfYaRja9OtK3CdZdsr9WJ3dNmhxCYOKM="
+    },
+    {
+      "slug": "full_adder_opt",
+      "challenge": "full_adder",
+      "nands": 9,
+      "depth": 6,
+      "block_height": 1514698,
+      "tx_hash_base64": "USfechPWBl4mA2DkJxbzP+hkZhnWb5W+346ESfb3ysY="
+    },
+    {
+      "slug": "adder4_opt",
+      "challenge": "adder4",
+      "nands": 36,
+      "depth": 12,
+      "block_height": 1514699,
+      "tx_hash_base64": "KFBMcyMw/QArNAw0hjKoF1vCqxwpPWxogrs1cDiVezE="
+    }
+  ],
+  "onyx_submission_policy": "inert_auto_enabled_gpas",
+  "notes": "Both p/nandloom/v0 and zero-init r/nandloom/v2 passed GPAS and are LIVE HTTP 200 on onyx.testnets.gno.land with 11 verified chips (8 reference + 3 record-beating player2 submissions) and live EvalChip/SnapshotJSON ABCI queries."
 }
