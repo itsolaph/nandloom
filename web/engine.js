@@ -4,7 +4,7 @@
 const ONYX_RPC = "https://rpc.onyx.testnets.gno.land";
 const REALM_PATH = "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2";
 const PKG_PATH = "gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0";
-const GNOWEB_REALM = "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2";
+const GNOWEB_REALM = "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6";
 
 const CAPS = {
   maxBytes: 4096,

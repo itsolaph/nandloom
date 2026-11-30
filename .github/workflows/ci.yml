@@ -30,14 +30,16 @@ jobs:
           gno test -root-dir "$GNOROOT" -v \
             ./p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
             ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
-            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2 \
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6
 
       - name: Run Gno linter
         run: |
           gno lint -root-dir "$GNOROOT" \
             ./p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
             ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 \
-            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2 \
+            ./r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6
 
       - name: Syntax-check web companion engine
         run: node --check web/engine.js
