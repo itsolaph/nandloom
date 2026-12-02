@@ -108,7 +108,7 @@ gnodev -paths ./p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0,./r/g1jxr
 # Open http://127.0.0.1:8888/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0
 ```
 
-Once Onyx enables `r/nandloom/v0`, run `scripts/seed-player2-onyx.sh` (with your funded Onyx key) to broadcast record-beating submissions (`half_adder_opt` 5 NANDs, `full_adder_opt` 9 NANDs, `adder4_opt` 36 NANDs / depth 12).
+`scripts/seed-player2-onyx.sh` (run with a funded Onyx key) broadcasts the three record-beating submissions (`half_adder_opt` 5 NANDs, `full_adder_opt` 9 NANDs, `adder4_opt` 36 NANDs / depth 12). They are already live on `r/nandloom/v2`; see the transaction table above.
 
 ## Security & Trust Model
 
