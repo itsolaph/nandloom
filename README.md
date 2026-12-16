@@ -8,6 +8,10 @@ Build combinational circuits out of universal `NAND` gates, import verified comm
 
 - **Interactive Web Companion (Live):** [https://nandloom.pages.dev](https://nandloom.pages.dev)
 - **Demo Video (60fps Walkthrough):** [https://youtu.be/gBFnxSionHI](https://youtu.be/gBFnxSionHI)
+- **Mainnet Studio Realm (`gnoland-1`, LIVE):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6`](https://gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6)
+- **Mainnet State Realm (`gnoland-1`, LIVE):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2`](https://gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2)
+- **Mainnet Pure Package (`gnoland-1`, LIVE):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)
+- **Mainnet Deployment Manifest:** [`deployments/gnoland-1.json`](deployments/gnoland-1.json)
 - **Onyx Studio Realm (`onyx-1`, LIVE):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6`](https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6)
 - **Onyx State Realm (`onyx-1`, LIVE):** [`gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2`](https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2)
 - **Onyx Pure Package (`onyx-1`, LIVE):** [`gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0`](https://onyx.testnets.gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0)

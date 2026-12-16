@@ -543,7 +543,7 @@ func renderSandbox(res *mux.ResponseWriter, req *mux.Request) {
 	var b strings.Builder
 	b.WriteString("# Zero-Wallet Sandbox\n\n")
 	b.WriteString(renderNav("sandbox"))
-	b.WriteString("Test any NAND netlist against live Onyx chips inside GnoVM before broadcasting a transaction.\n\n")
+	b.WriteString("Test any NAND netlist against live Gno.land mainnet chips inside GnoVM before broadcasting a transaction.\n\n")
 
 	for _, c := range st.Challenges {
 		variant := "outline"
@@ -632,7 +632,7 @@ func renderSubmit(res *mux.ResponseWriter, _ *mux.Request) {
 	b.WriteString("  -args \"half_adder\" -args \"my_ha5\" -args \"5-NAND Half Adder\" \\\n")
 	b.WriteString("  -args \"Shared nand(a,b)\" -args \"in a, b\\nout sum, carry\\nw1 = nand(a, b)\\nw2 = nand(a, w1)\\nw3 = nand(b, w1)\\nsum = nand(w2, w3)\\ncarry = nand(w1, w1)\" \\\n")
 	b.WriteString("  -max-deposit \"10000000ugnot\" -gas-fee \"500000ugnot\" -gas-wanted \"150000000\" \\\n")
-	b.WriteString("  -broadcast -chainid \"onyx-1\" -remote \"https://rpc.onyx.testnets.gno.land:443\" <your-key>\n")
+	b.WriteString("  -broadcast -chainid \"gnoland-1\" -remote \"https://rpc.gno.land:443\" <your-key>\n")
 	b.WriteString("```\n")
 	res.Write(b.String())
 }

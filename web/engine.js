@@ -1,10 +1,10 @@
 // Nandloom deterministic browser engine + live Gno.land Onyx ABCI RPC client.
 // Mirrors gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0 bit-for-bit.
 
-const ONYX_RPC = "https://rpc.onyx.testnets.gno.land";
+const ONYX_RPC = "https://rpc.gno.land";
 const REALM_PATH = "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2";
 const PKG_PATH = "gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0";
-const GNOWEB_REALM = "https://onyx.testnets.gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6";
+const GNOWEB_REALM = "https://gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6";
 
 const CAPS = {
   maxBytes: 4096,
@@ -1015,7 +1015,7 @@ function runLabEvaluation() {
       `-args "${ch.id}" -args "${slug}" -args "${title}" -args "Built in Nandloom" ` +
       `-args $'${escapedNl.replace(/\n/g, "\\n")}' ` +
       `-gas-fee 2000000ugnot -gas-wanted 200000000 -max-deposit 10000000ugnot ` +
-      `-broadcast -chainid onyx-1 -remote ${ONYX_RPC}:443 <your-key>`;
+      `-broadcast -chainid gnoland-1 -remote ${ONYX_RPC}:443 <your-key>`;
   } catch (err) {
     verdictEl.className = "verdict-box verdict-box--fail";
     verdictEl.textContent = `Compile rejected: ${err.message}`;

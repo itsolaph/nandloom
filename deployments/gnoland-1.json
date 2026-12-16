@@ -1,0 +1,60 @@
+{
+  "network": "gnoland-1",
+  "rpc": "https://rpc.gno.land:443",
+  "gnoweb": "https://gno.land",
+  "gpas": "https://gpas.gno.land",
+  "companion_web": "https://nandloom.pages.dev",
+  "deployer": "g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j",
+  "player2": "g1vcx0lmwderv3a75hk372nvfeftt64d9acuyg28",
+  "gno_version": "v1.8.0-rc.1",
+  "packages": [
+    {
+      "path": "gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0",
+      "kind": "pure_package",
+      "status": "active",
+      "block_height": 2210740,
+      "tx_hash_base64": "alJCmxes2zL7SwehlOAzuDqqwL+n7fM7WAqNWJ8zgrM=",
+      "gas_used": 88722178,
+      "url": "https://gno.land/p/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v0"
+    },
+    {
+      "path": "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2",
+      "kind": "state_realm",
+      "status": "active",
+      "block_height": 2210741,
+      "tx_hash_base64": "AZ16JLMelzxiWiBaJ5tFkgdE9DBP1BD/Tnmk3Ti7qYg=",
+      "gas_used": 60631129,
+      "url": "https://gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v2"
+    },
+    {
+      "path": "gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6",
+      "kind": "studio_realm",
+      "status": "active",
+      "block_height": 2210742,
+      "tx_hash_base64": "484aQtdrqz8S5+5c6i7QNa0ltfPf++i2OXKL7w3TMOM=",
+      "gas_used": 37800032,
+      "url": "https://gno.land/r/g1jxrrf695x7r3h0wqvmkq2vyyqy39wjraxyph3j/nandloom/v6"
+    }
+  ],
+  "player2_funding_tx": {
+    "amount": "10000000ugnot",
+    "block_height": 2210784,
+    "tx_hash_base64": "spPG2mIWc5wi+3fEdc0AqaRS1UA8tTgfWj6HqldlpVQ="
+  },
+  "seeded_reference_chips": [
+    "not1_ref",
+    "and2_ref",
+    "or2_ref",
+    "xor2_ref",
+    "mux2_ref",
+    "half_adder_ref",
+    "full_adder_ref",
+    "adder4_ref"
+  ],
+  "player2_record_txs": [
+    "half_adder_opt",
+    "full_adder_opt",
+    "adder4_opt"
+  ],
+  "notes": "All 3 packages (p/v0, r/v2, r/v6) passed GPAS and are LIVE HTTP 200 on gno.land mainnet (gnoland-1) with 11 verified on-chain chips (8 reference + 3 record-beating player2 submissions)."
+}
